@@ -10,6 +10,10 @@ Komiti is a rotating savings circle (a *committee*, called *kameti* in Pakistan,
 
 **Live site:** https://wardahhaya.github.io/komiti/
 
+**Documents:** [technical report (PDF)](docs/Komiti-technical-report.pdf) · [slides (PPTX)](docs/Komiti-slides.pptx) / [PDF](docs/Komiti-slides.pdf)
+
+![Circle #3 on Fuji: a missed payment covered by the deposit](docs/screens/circle.png)
+
 ---
 
 ## Contents
@@ -96,7 +100,7 @@ Complete circles have been run on these contracts:
 | Website | React 19, Vite 8, ethers 6 |
 | Wallets | Any EVM browser wallet, such as Core or MetaMask |
 | Styling | Plain CSS, Manrope font, hand-drawn SVG illustrations (no stock or generated images) |
-| Hosting (planned) | GitHub Pages, built by GitHub Actions |
+| Hosting | GitHub Pages, built by GitHub Actions |
 | Tested on | Node.js 26 (Node 22 or newer is required) |
 
 ## How it is built
@@ -239,9 +243,11 @@ frontend/
   src/lib/                chain access, data loading, formatting, brand name
   src/styles.css          all styling
 docs/
-  DEMO.md                 demo video script and pre-demo checklist
-  PITCH.md                2 to 3 minute talk script
-  Komiti-slides.pptx/.pdf 7-slide deck (Payments & Fintech track)
+  Komiti-technical-report.pdf  full technical report
+  Komiti-slides.pptx/.pdf      13-slide deck (Payments & Fintech track)
+  figures/                     architecture, workflow and contract diagrams (SVG and PNG)
+  screens/                     screenshots of the running site
+LICENSE                   MIT license
 .github/workflows/
   deploy.yml              builds and publishes the website
 ```
@@ -254,7 +260,7 @@ The product name lives in one file, `frontend/src/lib/brand.js`.
 
 - No owner, admin or upgrade path.
 - Token transfers use OpenZeppelin `SafeERC20`, and state-changing functions are protected with `ReentrancyGuard`.
-- Circle size is capped at 20 members, which keeps payout loops cheap.
+- Circle size is capped at 20 members, which keeps payout loops cheap. Measured gas: about 59k to pay out a round when everyone paid, about 204k in a 5-member circle where 4 members missed.
 - The website never holds keys. Your wallet signs every transaction.
 
 **Known limits, stated plainly**
@@ -262,7 +268,9 @@ The product name lives in one file, `frontend/src/lib/brand.js`.
 - **Not audited.** Do not use real money.
 - **Payout order is join order**, so early seats are more valuable. Bidding or fair randomness is future work.
 - **A member who has already received the pot and then stops paying can only lose their deposit.** A larger deposit lowers this risk. Stronger collateral rules are future work.
-- Only plain ERC-20 tokens are supported (no fee-on-transfer tokens).
+- Only plain ERC-20 tokens are supported. Fee-on-transfer tokens, or tokens that can block transfers to a member, can break a circle that uses them. The website only creates circles with pUSD.
+- **A late payment is accepted until someone pays out the round**, so the grace time is a soft deadline.
+- **`npm audit` in the project root lists advisories in the Hardhat development toolchain.** They are not part of the website (`npm audit` there reports none). Fixing them needs a major Hardhat upgrade.
 - **Real money needs approval.** Pakistan's regulator, PVARA, requires [prior authorization for stablecoin-related pilots touching Pakistani users](https://profit.pakistantoday.com.pk/2026/04/27/pvara-makes-prior-approval-mandatory-for-all-virtual-asset-pilots-and-partnerships). This prototype therefore uses a play-money token on a test network only.
 - There is no way to turn tokens into rupees yet.
 
