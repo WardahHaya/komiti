@@ -5,7 +5,7 @@ export const FUJI = {
   chainId: 43113,
   hex: "0xa869",
   rpc: "https://api.avax-test.network/ext/bc/C/rpc",
-  explorer: "https://explorer-test.avax.network/c-chain",
+  explorer: "https://build.avax.network/explorer/fuji/c-chain",
 };
 
 export const ADDR = deployed.addresses;

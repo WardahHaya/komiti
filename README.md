@@ -8,7 +8,7 @@ Komiti is a rotating savings circle (a *committee*, called *kameti* in Pakistan,
 > **Status: testnet prototype.** It runs on the Avalanche Fuji test network with a play-money token. It has **not been audited** and must **not** be used with real money.
 > Built for the GDGoC GIKI BASECAMP 2026 hackathon, Payments & Fintech track.
 
-**Live site:** _the link is added here after the first deploy (see [Deploy the website](#deploy-the-website))_
+**Live site:** https://wardahhaya.github.io/komiti/
 
 ---
 
@@ -79,9 +79,9 @@ Network: Avalanche C-Chain **Fuji testnet**, chain ID `43113`.
 
 Complete circles have been run on these contracts:
 
-- **Circle #1**, a full 2-member circle: [createCircle](https://explorer-test.avax.network/c-chain/tx/0x29e426e5d37f14964e39791f89b299fdaaf27a22a521d425404792cf94e5668c), [final payout](https://explorer-test.avax.network/c-chain/tx/0xde4601220de73e9d077dd011141580e098df0991a8b4702219334275022a8cb6).
+- **Circle #1**, a full 2-member circle: [createCircle](https://build.avax.network/explorer/fuji/c-chain/tx/0x29e426e5d37f14964e39791f89b299fdaaf27a22a521d425404792cf94e5668c), [final payout](https://build.avax.network/explorer/fuji/c-chain/tx/0xde4601220de73e9d077dd011141580e098df0991a8b4702219334275022a8cb6).
 - **Circle #2**, created and played through the website with a real browser wallet.
-- **Circle #3**, a **missed payment**: one member skipped round 1, the deposit covered it, and the receiver still got the full pot ([settle transaction](https://explorer-test.avax.network/c-chain/tx/0x6f32f44d56f7319e1d4f1d4addee2bf5dab82826d7b02975f6372a096b7f1cc2)).
+- **Circle #3**, a **missed payment**: one member skipped round 1, the deposit covered it, and the receiver still got the full pot ([settle transaction](https://build.avax.network/explorer/fuji/c-chain/tx/0x6f32f44d56f7319e1d4f1d4addee2bf5dab82826d7b02975f6372a096b7f1cc2)).
 
 > Avalanche moved its official explorer into Builder Hub. Older `explorer-test.avax.network` links redirect there.
 
