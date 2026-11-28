@@ -295,7 +295,7 @@ small { color: var(--muted); }
    Desktop: fixed dashboard. The page itself never scrolls; every view fills
    the window. Only a long list scrolls inside its own panel.
    ===================================================================== */
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   html, body { height: 100%; overflow: hidden; }
   .app { display: flex; flex-direction: column; height: 100dvh; padding: 0 0 14px; }
   .shell { max-width: 1760px; padding: 0 22px; }
@@ -349,18 +349,18 @@ small { color: var(--muted); }
   .wcol.first { grid-template-rows: 1fr; }
   .dark { align-content: space-between; }
 }
-@media (min-width: 99999px) and (max-height: 760px) { html { font-size: 14.5px; } }
-@media (min-width: 99999px) and (max-height: 640px) { html { font-size: 13px; } }
+@media (min-width: 1000px) and (max-height: 760px) { html { font-size: 14.5px; } }
+@media (min-width: 1000px) and (max-height: 640px) { html { font-size: 13px; } }
 
 /* scale the interface up on roomy screens; --app-zoom is set from the window size in App.jsx */
-@media (min-width: 99999px) { .app { zoom: var(--app-zoom, 1); height: calc(100dvh / var(--app-zoom, 1)); } }
+@media (min-width: 1000px) { .app { zoom: var(--app-zoom, 1); height: calc(100dvh / var(--app-zoom, 1)); } }
 
 
 /* ---------- fixes: fill the window, compact inputs ---------- */
 .field .seg input { width: 84px; }
 .form .seg button { padding: 8px 14px; }
 .panel .empty { border: 0; }
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .view-body { align-content: stretch; }
   .dash { grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr); grid-template-rows: minmax(0, 1fr); }
   .dash .g-b { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; min-height: 0; }
@@ -381,7 +381,7 @@ small { color: var(--muted); }
 /* ---------- start page: roomier controls, live ring preview ---------- */
 .preview-ring { display: grid; place-items: center; min-height: 0; }
 .preview-ring .ring { max-width: 220px; }
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .create .fgrid { flex: 1; grid-template-rows: 1fr 1fr; align-content: stretch; }
   .create .field { align-content: center; }
   .create .field input { min-height: 54px; }
@@ -393,7 +393,7 @@ small { color: var(--muted); }
 
 /* ---------- circle page: ring fills its card, member cards share the panel ---------- */
 .ring-cell { display: grid; place-items: center; min-height: 0; }
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .col-l .summary { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); }
   .ring-cell { height: 100%; }
   .ring-cell .ring { width: auto; height: 100%; max-width: 100%; max-height: 380px; aspect-ratio: 1; }
@@ -418,7 +418,7 @@ small { color: var(--muted); }
 .wcard.status.st-bad b { color: #8a4a45; }
 .wcard.status span { font-size: 0.92rem; line-height: 1.4; }
 @media (min-width: 760px) { .why { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .why { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-content: stretch; }
   .wcol { grid-template-rows: auto repeat(3, minmax(0, 1fr)); }
   .wcard { min-height: 0; }
@@ -432,13 +432,13 @@ small { color: var(--muted); }
 /* ---------- card edges: room for shadows, nothing glued to the window edge ---------- */
 .cgrid { padding: 4px 10px 22px 4px; }
 .panel .sec-body { padding: 2px 8px 10px 2px; }
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .dash .g-b, .dash .g-a { padding-bottom: 6px; }
   .cgrid { grid-auto-rows: minmax(280px, 1fr); padding: 4px 10px 20px 4px; }
   .detail, .create { padding-bottom: 6px; }
 }
 /* ---------- circle page: the ring takes whatever height is left, never pushes the card taller ---------- */
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .col-l .summary { align-items: stretch; }
   .col-l .summary .kv-list { align-self: center; }
   .ring-cell { position: relative; align-self: stretch; min-height: 150px; }
@@ -458,7 +458,7 @@ small { color: var(--muted); }
 .dark-panel .wrow a { color: #d4e58f; }
 .dark-panel .wrow b.wstat { font-size: 2.1rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; min-width: 132px; white-space: nowrap; }
 .wrow .icon-bub { font-weight: 800; font-size: 1.1rem; }
-@media (min-width: 99999px) {
+@media (min-width: 1000px) {
   .wcol { grid-template-rows: auto minmax(0, 1fr); }
   .wpanel { grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .wrow { min-height: 0; }
@@ -491,24 +491,10 @@ small { color: var(--muted); }
   .nav a { padding: 0 11px; }
   .wl-long { display: none; }
 }
-@media (min-width: 99999px) and (max-width: 1249px) {
+@media (min-width: 1000px) and (max-width: 1249px) {
   .create .form { padding: 16px; gap: 12px; }
   .create .fgrid { gap: 10px 16px; }
   .create .seg { gap: 6px; }
   .create .seg button { min-height: 38px; padding: 6px 12px; }
   .create .field input { min-height: 46px; }
 }
-/* ---------- desktop: normal scrolling page, static cards (no inner scroll panels) ---------- */
-@media (min-width: 1000px) {
-  .shell { max-width: 1200px; padding: 0 24px; }
-  .page { padding: 28px 0 56px; }
-  .toast { bottom: 24px; }
-  .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  .create { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
-  .dash { grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); align-items: start; }
-  .why, .wcols { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-  .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.panel { overflow: hidden; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--r); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
-.panel .sec-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 4px; }
-.panel { padding: 16px 18px; }
