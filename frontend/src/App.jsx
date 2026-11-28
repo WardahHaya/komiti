@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Ctx } from "./ctx.js";
 import { ADDR, addrUrl, connectWallet, hasWallet, readProvider, readToken, txUrl } from "./lib/chain.js";
-import { friendlyError } from "./lib/format.js";
+import { friendlyError, short } from "./lib/format.js";
 import { BRAND } from "./lib/brand.js";
 import { Icon } from "./components/ui.jsx";
 import Home from "./pages/Home.jsx";
@@ -179,7 +179,7 @@ export default function App() {
             <div className="topbar-in glass">
               <a className="brand" href="#/" title={`${BRAND.product} by ${BRAND.company}`}>
                 <Logo />
-                <span className="brand-name">{BRAND.product}<small>by {BRAND.company}</small></span>
+                <span className="brand-name">{BRAND.product}</span>
               </a>
               <nav className="nav" aria-label="Main">
                 {LINKS.map(([k, href]) => (
@@ -197,13 +197,13 @@ export default function App() {
                   rel="noreferrer"
                   title="The smart contract holds everyone's money and follows the rules. Click to read it on Avalanche's public explorer."
                 >
-                  Smart contract <Icon name="link" size={13} />
+                  Contract <b>{short(ADDR.patronusCircle)}</b> <Icon name="link" size={13} />
                 </a>
-                <span className="testnet-tag" title="This demo runs on Avalanche's test network with play money.">Test mode<span className="tt-long"> · play money</span></span>
+                <span className="testnet-tag" title="This demo runs on Avalanche's test network with play money.">Testnet<span className="tt-long"> · play money</span></span>
               </span>
               {wallet ? (
                 <span className="wallet-btn" title={`Your wallet: ${wallet.address}`}>
-                  <span className="dot" /> Wallet<span className="wl-long"> connected</span>
+                  <span className="dot" /> {short(wallet.address)}
                 </span>
               ) : (
                 <button className="btn small" onClick={connect}>Connect wallet</button>
