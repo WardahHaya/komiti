@@ -59,7 +59,7 @@ export default function App() {
   // limited by whichever of width or height is tighter, so nothing is cut off.
   useEffect(() => {
     const fit = () => {
-      const z = Math.min(window.innerWidth / 1366, window.innerHeight / 720, 1.35);
+      const z = Math.min(window.innerWidth / 1366, window.innerHeight / 800, 1.35);
       document.documentElement.style.setProperty("--app-zoom", String(Math.max(1, +z.toFixed(3))));
     };
     fit();

@@ -296,14 +296,14 @@ small { color: var(--muted); }
    the window. Only a long list scrolls inside its own panel.
    ===================================================================== */
 @media (min-width: 1000px) {
-  html, body { height: 100%; overflow-x: hidden; overflow-y: auto; }
+  html, body { height: 100%; overflow: hidden; }
   .app { display: flex; flex-direction: column; height: 100dvh; padding: 0 0 14px; }
   .shell { max-width: 1760px; padding: 0 22px; }
   .topbar { top: 0; padding: 14px 0 0; }
   .page { flex: 1; min-height: 0; padding: 14px 0 16px; overflow: visible; }
   .page > .shell { height: 100%; }
 
-  .view { height: 100%; min-height: 40rem; display: flex; flex-direction: column; }
+  .view { height: 100%; min-height: 0; display: flex; flex-direction: column; }
   .view-body { flex: 1; min-height: 0; }
   .page-head { margin-bottom: 14px; }
   .page-head h1 { font-size: clamp(1.7rem, 2.2vw, 2.4rem); }
@@ -331,7 +331,7 @@ small { color: var(--muted); }
   .dash .stat { align-content: center; }
 
   /* circles */
-  .cgrid { flex: 1; grid-auto-rows: minmax(300px, 1fr); align-content: stretch; padding: 2px 6px 6px 2px; }
+  .cgrid { flex: 1; min-height: 0; overflow: auto; grid-auto-rows: minmax(300px, 1fr); align-content: stretch; padding: 2px 6px 6px 2px; }
 
   /* circle detail */
   .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
@@ -434,7 +434,7 @@ small { color: var(--muted); }
 .panel .sec-body { padding: 2px 8px 10px 2px; }
 @media (min-width: 1000px) {
   .dash .g-b, .dash .g-a { padding-bottom: 6px; }
-  .cgrid { grid-auto-rows: minmax(280px, 1fr); padding: 4px 10px 20px 4px; }
+  .cgrid { grid-auto-rows: minmax(260px, 1fr); padding: 4px 10px 20px 4px; }
   .detail, .create { padding-bottom: 6px; }
 }
 /* ---------- circle page: the ring takes whatever height is left, never pushes the card taller ---------- */
