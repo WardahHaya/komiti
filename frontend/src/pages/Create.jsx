@@ -14,6 +14,7 @@ const PERIODS = {
 };
 const AMOUNTS = ["50", "100", "500", "1000"];
 const SIZES = [3, 5, 10];
+const MAX_AMOUNT = 2n ** 128n - 1n; // the contract stores amounts as uint128
 
 export default function Create() {
   const { wallet, connect, run, setToast, bal } = useApp();
@@ -35,12 +36,17 @@ export default function Create() {
   const deposit = contribution * BigInt(multN);
   const pot = contribution * BigInt(sizeN);
   const [, periodSec, graceSec] = PERIODS[period];
-  const valid = contribution > 0n;
+  const amountError = !/^\d*\.?\d*$/.test(amount.trim()) || contribution === 0n
+    ? "Enter an amount above zero, with at most 6 decimals."
+    : contribution * 20n > MAX_AMOUNT
+      ? "That amount is too large."
+      : null;
+  const valid = !amountError;
 
   async function submit(e) {
     e.preventDefault();
     if (!wallet) return connect();
-    if (!valid) return setToast({ kind: "error", text: "Enter an amount above zero." });
+    if (!valid) return setToast({ kind: "error", text: amountError });
     if (bal && bal.pusd < deposit) {
       return setToast({ kind: "error", text: `You need ${fmtAmt(deposit)} ${SYMBOL} for the deposit. Get test pUSD from the Home page first.` });
     }
@@ -77,7 +83,7 @@ export default function Create() {
           <div className="fgrid">
             <div className="field">
               <label htmlFor="amt">Each member pays per round ({SYMBOL})</label>
-              <input id="amt" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <input id="amt" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} aria-invalid={!valid} />
               <div className="seg" aria-label="Quick amounts">
                 {AMOUNTS.map((a) => (
                   <button type="button" key={a} className={amount === a ? "on" : ""} onClick={() => setAmount(a)}>{a}</button>

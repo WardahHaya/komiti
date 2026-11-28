@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { ADDR, addrUrl, readCircle } from "../lib/chain.js";
-// (ADDR is still needed for token approvals below)
 import { loadCircle } from "../lib/data.js";
 import { STATUS, SYMBOL, fmtAmt, fmtDuration, fmtPeriod, short } from "../lib/format.js";
 import { useApp } from "../ctx.js";
@@ -162,7 +161,6 @@ export default function CirclePage({ id }) {
       </>
     );
   }
-
 
   // ----- members -----
   const roundsShown = c.status === 1 ? 0 : c.paid.length;
