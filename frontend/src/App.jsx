@@ -55,18 +55,6 @@ export default function App() {
     return () => clearInterval(t);
   }, []);
 
-  // Desktop fills the window: scale the whole interface up on roomy screens (never down),
-  // limited by whichever of width or height is tighter, so nothing is cut off.
-  useEffect(() => {
-    const fit = () => {
-      const z = Math.min(window.innerWidth / 1366, window.innerHeight / 720, 1.35);
-      document.documentElement.style.setProperty("--app-zoom", String(Math.max(1, +z.toFixed(3))));
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, []);
-
   // success messages clear themselves; errors stay until dismissed
   useEffect(() => {
     if (toast?.kind !== "ok") return;
