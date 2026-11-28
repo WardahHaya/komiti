@@ -1,0 +1,35 @@
+{
+  "name": "patronus-circle",
+  "version": "1.0.0",
+  "description": "Savings committees (kameti, tanda, susu) run by a smart contract instead of an organizer. Avalanche Fuji testnet prototype.",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "deploy:fuji": "hardhat run scripts/deploy.js --network fuji",
+    "export-abi": "node scripts/export-abi.js",
+    "e2e:fuji": "hardhat run scripts/e2e-fuji.js --network fuji",
+    "e2e:missed": "hardhat run scripts/e2e-missed.js --network fuji",
+    "demo:member-b": "hardhat run scripts/play-b.js --network fuji",
+    "web:dev": "npm --prefix frontend run dev",
+    "web:build": "npm --prefix frontend run build"
+  },
+  "keywords": [
+    "avalanche",
+    "fuji",
+    "rotating-savings",
+    "rosca",
+    "kameti",
+    "solidity"
+  ],
+  "author": "Team Patronus",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^18.0.10"
+  }
+}
