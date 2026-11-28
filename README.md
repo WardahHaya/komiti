@@ -30,6 +30,7 @@ Komiti is a rotating savings circle (a *committee*, called *kameti* in Pakistan,
 10. [Roadmap](#roadmap)
 11. [Sources](#sources)
 12. [License](#license)
+13. [Contact](#contact)
 
 ---
 
@@ -299,3 +300,7 @@ Some news sites block automated link checkers but open normally in a browser.
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 Team Patronus.
+
+## Contact
+
+Wardah Haya, Team Patronus: wardahhayagiki.19@gmail.com
