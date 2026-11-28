@@ -7,7 +7,7 @@ Two things in one file: a 90-second video script, and a checklist to run before 
 1. Core wallet is unlocked, **testnet mode on**, network **Avalanche Fuji**.
 2. You hold at least **0.05 AVAX** and **300 pUSD**. If pUSD is low, press **Get test pUSD** in the app.
 3. Member B is ready: from the project folder run `npm run demo:member-b` and leave it running. It joins only circles created by your address and pays each round.
-4. Open the live site and the Fuji explorer in two tabs.
+4. Open https://wardahhaya.github.io/komiti/ and the Fuji explorer (https://build.avax.network/explorer/fuji/c-chain) in two tabs.
 5. Close notifications. Zoom the browser to 110% so text is readable on video.
 
 ## 90-second video script
@@ -31,7 +31,7 @@ Keep to the real numbers shown on the site. Do not claim users, revenue, or part
 - **"What if someone takes the pot and stops paying?"** They lose their deposit. A higher deposit multiple lowers the risk. Collateral tiers are future work.
 - **"Why not real money?"** Stablecoin-related pilots touching Pakistani users need prior approval from PVARA. The plan is a sandbox application.
 - **"Why blockchain?"** The contract replaces the trusted organizer, and every payment is publicly checkable.
-- **"Who else does this?"** Oraan and Tez in Pakistan, and Bloinx on-chain. Our difference is that no company or organizer holds the pot.
+- **"Who else does this?"** Oraan in Pakistan, and Bloinx on-chain. Our difference is that no company or organizer holds the pot.
 - **"How is payout order decided?"** By join order today. Bidding or fair randomness is future work.
 
 ## Backup plan
