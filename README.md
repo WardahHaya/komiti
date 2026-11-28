@@ -213,7 +213,7 @@ These scripts create a second throwaway wallet and keep it in the gitignored `.d
 | **Start a circle** | Choose the amount, number of members, round length and deposit size. A live preview shows the pot and your seats. |
 | **Why Komiti** | The problem, the fix, and where the project honestly stands, with sources. |
 
-The top bar always shows the **Smart contract** link (opens the public explorer), the **Test mode** note, and your wallet status.
+The top bar always shows the **Smart contract** link (opens the public explorer), the **Test mode** note, and your wallet status. On every screen size the page scrolls normally and the cards stay in place. Phones and tablets get a bottom tab bar.
 
 A quick way to try it alone: start a 2-member circle with 1-minute rounds, then run `npm run demo:member-b` to have a second member join and pay automatically. Pay your share, then press **Pay out the pot**.
 
@@ -239,7 +239,9 @@ frontend/
   src/lib/                chain access, data loading, formatting, brand name
   src/styles.css          all styling
 docs/
-  DEMO.md                 demo script and pre-demo checklist
+  DEMO.md                 demo video script and pre-demo checklist
+  PITCH.md                2 to 3 minute talk script
+  Komiti-slides.pptx/.pdf 7-slide deck (Payments & Fintech track)
 .github/workflows/
   deploy.yml              builds and publishes the website
 ```
